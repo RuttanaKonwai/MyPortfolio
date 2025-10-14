@@ -114,24 +114,53 @@ h2 {
     line-height: 1.5;
 }
 
-/* Slideshow general */
 .slideshow-container {
     position: relative;
+    width: 100%;
     max-width: 400px;
-    height: 600px;
+    height: 900px; /* <-- กำหนดความสูงตรงนี้ */
     margin: 30px auto;
     background: #1E1E1E;
     border-radius: 20px;
     overflow: hidden;
     box-shadow: 0 15px 40px rgba(0,0,0,0.8);
     transition: transform 0.4s ease, box-shadow 0.4s ease;
+    /* aspect-ratio: 2/3; <-- เอาออกหรือคอมเมนต์ */
 }
+/* Fullscreen slideshow (SSRULibrary, Happy Retiree) */
+.fullscreen-slideshow {
+    width: 90%;
+    max-width: 1200px;
+    height: auto;
+    aspect-ratio: 16/9;
+    margin: 30px auto;
+    overflow: hidden;
+    background: #1E1E1E;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+}
+
+.fullscreen-slideshow .img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
 .slideshow-container:hover { 
     transform: scale(1.05); 
     box-shadow: 0 20px 60px rgba(0,0,0,0.9);
 }
 
-.img-container { width: 100%; height: 100%; }
+.img-container {
+    width: 100%;
+    height: 100%;
+    display: flex;           /* ทำให้จัดเรียงแบบ Flex */
+    justify-content: center; /* จัดกลางแนวนอน */
+    align-items: center;     /* จัดกลางแนวตั้ง */
+    overflow: hidden;        /* ตัดส่วนเกินของรูป */
+}
+
 .img-container img { 
     width: 100%; 
     height: 100%; 
@@ -139,6 +168,7 @@ h2 {
     border-radius: 20px;
     transition: transform 0.5s ease;
 }
+
 .img-container img:hover { transform: scale(1.1); }
 
 /* Prev/Next Buttons */
@@ -168,13 +198,16 @@ h2 {
 #ssru-slideshow {
     width: 90%;
     max-width: 1200px;
-    height: 600px;
+    height: auto;
+    aspect-ratio: 16/9;
     margin: 30px auto;
     overflow: hidden;
     background: #1E1E1E;
     border-radius: 20px;
     box-shadow: 0 20px 50px rgba(0,0,0,0.9);
 }
+
+/* Highlight title */
 .highlight-title {
     position: relative;
     display: inline-block;
@@ -197,11 +230,23 @@ h2 {
     100% { box-shadow: 0 0 20px #FFD700, 0 0 40px rgba(0,191,255,0.5); }
 }
 
-
 /* Responsive */
-@media screen and (max-width: 992px) { #ssru-slideshow { height: 500px; } }
-@media screen and (max-width: 768px) { h1 { font-size: 2.5rem; } h2 { font-size: 1.8rem; } .prev, .next { font-size: 24px; padding: 12px; } }
-@media screen and (max-width: 480px) { h1 { font-size: 2rem; } h2 { font-size: 1.4rem; } .prev, .next { font-size: 18px; padding: 8px; } #ssru-slideshow { height: 250px; } }
+@media screen and (max-width: 992px) { 
+    #ssru-slideshow { aspect-ratio: 16/9; } 
+}
+@media screen and (max-width: 768px) { 
+    h1 { font-size: 2.5rem; } 
+    h2 { font-size: 1.8rem; } 
+    .prev, .next { font-size: 24px; padding: 12px; } 
+    .slideshow-container { max-width: 90%; aspect-ratio: 3/4; }
+}
+@media screen and (max-width: 480px) { 
+    h1 { font-size: 2rem; } 
+    h2 { font-size: 1.4rem; } 
+    .prev, .next { font-size: 18px; padding: 8px; } 
+    .slideshow-container { max-width: 95%; aspect-ratio: 3/4; }
+    #ssru-slideshow { aspect-ratio: 4/3; height: auto; }
+}
 
 </style>
 </head>
@@ -212,7 +257,6 @@ h2 {
     <h1>Ruttana Konwai</h1>
     <p>The Faculty of Science and Technology</p>
     <p>Computer Science</p>
-    <!-- Social Links -->
     <div class="social-links">
         <a href="https://www.linkedin.com/in/ruttana-konwai" target="_blank" class="linkedin">LinkedIn</a>
         <a href="https://github.com/ruttanakonwai" target="_blank" class="github">GitHub</a>
@@ -221,13 +265,35 @@ h2 {
 
 <h2 class="highlight-title">My project of UX/UI Design</h2>
 
-
 <!-- Car Application -->
 <h2>Car Application</h2>
 <div class="slideshow-container" id="car-slideshow">
     <div class="slide"><div class="img-container"><img src="images/CarApp/1.jpg"></div></div>
     <div class="slide"><div class="img-container"><img src="images/CarApp/2.jpg"></div></div>
     <div class="slide"><div class="img-container"><img src="images/CarApp/3.jpg"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/CarApp/4.jpg"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/CarApp/5.jpg"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/CarApp/6.jpg"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/CarApp/7.jpg"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/CarApp/8.jpg"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/CarApp/9.jpg"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/CarApp/10.jpg"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/CarApp/11.jpg"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/CarApp/12.jpg"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/CarApp/13.jpg"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/CarApp/14.jpg"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/CarApp/15.jpg"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/CarApp/16.jpg"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/CarApp/17.jpg"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/CarApp/18.jpg"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/CarApp/19.jpg"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/CarApp/20.jpg"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/CarApp/21.jpg"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/CarApp/22.jpg"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/CarApp/23.jpg"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/CarApp/24.jpg"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/CarApp/25.jpg"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/CarApp/26.jpg"></div></div>
     <a class="prev" onclick="plusSlides(-1, 'car-slideshow')">&#10094;</a>
     <a class="next" onclick="plusSlides(1, 'car-slideshow')">&#10095;</a>
 </div>
@@ -241,6 +307,10 @@ h2 {
     <div class="slide"><div class="img-container"><img src="images/JaifuApp/1.jpg"></div></div>
     <div class="slide"><div class="img-container"><img src="images/JaifuApp/2.jpg"></div></div>
     <div class="slide"><div class="img-container"><img src="images/JaifuApp/3.jpg"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/JaifuApp/4.jpg"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/JaifuApp/5.jpg"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/JaifuApp/6.jpg"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/JaifuApp/7.jpg"></div></div>
     <a class="prev" onclick="plusSlides(-1, 'uxui-slideshow')">&#10094;</a>
     <a class="next" onclick="plusSlides(1, 'uxui-slideshow')">&#10095;</a>
 </div>
@@ -248,8 +318,47 @@ h2 {
     แอปพลิเคชันท่องเที่ยวอุดรธานี ที่ให้ข้อมูลเกี่ยวกับประวัติความเป็นมา สถานที่ท่องเที่ยว ที่พัก และอื่นๆ
 </div>
 
+
+<!-- Flashcards Application -->
+<h2>Flashcards Application</h2>
+<div class="slideshow-container" id="graphic-slideshow">
+    <div class="slide"><div class="img-container"><img src="images/LearnixApp/1.png"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/LearnixApp/2.png"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/LearnixApp/3.png"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/LearnixApp/4.png"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/LearnixApp/5.png"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/LearnixApp/6.png"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/LearnixApp/7.png"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/LearnixApp/8.png"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/LearnixApp/9.png"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/LearnixApp/10.png"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/LearnixApp/11.png"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/LearnixApp/12.png"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/LearnixApp/13.png"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/LearnixApp/14.png"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/LearnixApp/15.png"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/LearnixApp/16.png"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/LearnixApp/17.png"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/LearnixApp/18.png"></div></div>
+    <a class="prev" onclick="plusSlides(-1, 'graphic-slideshow')">&#10094;</a>
+    <a class="next" onclick="plusSlides(1, 'graphic-slideshow')">&#10095;</a>
+</div>
+<div class="project-desc">
+    Flashcards สำหรับช่วยจำคำศัพท์และเนื้อหาการเรียนรู้ที่ผู้ใช้ต้องการเรียนรู้และจดจำคำนั้นๆ
+</div>
+
+<!-- Rosthai -->
+<h2>Rosthai Application</h2>
+<div class="slideshow-container" id="rosthai-slideshow">
+    <div class="slide"><div class="img-container"><img src="images/Rosthai/1.png"></div></div>
+</div>
+<div class="project-desc">
+    แอปเกี่ยวกับอาหารของ 4 ภาคในประเทศไทย รวมถึงรายละเอียดต่างๆเกี่ยวกับอาหารประจำภาคนั้นๆด้วย
+</div>
+
+
 <!-- SSRU Library Web -->
-<h2>SSRU Library Web</h2>
+<h2>SSRU Library Website</h2>
 <div class="slideshow-container" id="ssru-slideshow">
     <div class="slide"><div class="img-container"><img src="images/SSRU-LibraryWeb/1.jpg"></div></div>
     <div class="slide"><div class="img-container"><img src="images/SSRU-LibraryWeb/2.jpg"></div></div>
@@ -261,18 +370,22 @@ h2 {
     เว็บไซต์ห้องสมุด SSRU สามารถค้นหาและยืมหนังสือ รวมถึงเข้าถึงบริกาการเข้าใจห้องสมุดได้สะดวก
 </div>
 
-<!-- Flashcards Application -->
-<h2>Flashcards Application</h2>
-<div class="slideshow-container" id="graphic-slideshow">
-    <div class="slide"><div class="img-container"><img src="images/LearnixApp/1.png"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/LearnixApp/2.png"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/LearnixApp/3.png"></div></div>
-    <a class="prev" onclick="plusSlides(-1, 'graphic-slideshow')">&#10094;</a>
-    <a class="next" onclick="plusSlides(1, 'graphic-slideshow')">&#10095;</a>
+<!-- Happy Retiree -->
+<h2>Happy Retiree Website</h2>
+<div class="slideshow-container fullscreen-slideshow" id="happy-slideshow">
+    <div class="slide"><div class="img-container"><img src="images/Happy/1.png"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/Happy/2.png"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/Happy/3.png"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/Happy/4.png"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/Happy/5.png"></div></div>
+    <div class="slide"><div class="img-container"><img src="images/Happy/6.png"></div></div>
+    <a class="prev" onclick="plusSlides(-1, 'happy-slideshow')">&#10094;</a>
+    <a class="next" onclick="plusSlides(1, 'happy-slideshow')">&#10095;</a>
 </div>
 <div class="project-desc">
-    Flashcards สำหรับช่วยจำคำศัพท์และเนื้อหาการเรียนรู้ที่ผู้ใช้ต้องการเรียนรู้และจดจำคำนั้นๆ
+    เว็บไซต์ดูแลสุขภาพสำหรับผู้สูงอายุ
 </div>
+
 
 <script>
 const slideshows = {};
@@ -307,10 +420,13 @@ function plusSlides(n,id){
     showSlide(id,newIndex);
 }
 
+
 initSlideshow('car-slideshow');
 initSlideshow('uxui-slideshow');
 initSlideshow('ssru-slideshow');
 initSlideshow('graphic-slideshow');
+initSlideshow('rosthai-slideshow');
+initSlideshow('happy-slideshow');
 </script>
 
 </body>
