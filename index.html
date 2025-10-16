@@ -1,433 +1,822 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ruttana Konwai Portfolio</title>
-<style>
-/* Reset */
-* { margin:0; padding:0; box-sizing: border-box; }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ruttana Konwai Portfolio</title>
+    <style>
+      /* Reset */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: radial-gradient(
+          circle at top,
+          #0d0d0d,
+          #1c1c1c
+        ); /* โทนเข้มทันสมัย */
+        color: #e0e0e0;
+        padding: 20px;
+        scroll-behavior: smooth;
+      }
 
-body { 
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-    background: radial-gradient(circle at top, #0f0f0f, #1a1a1a); 
-    color: #E0E0E0;
-    padding: 20px;
-    scroll-behavior: smooth;
-}
+      /* Header Profile */
+      .header-profile {
+        text-align: center;
+        margin-bottom: 50px;
+        padding: 50px 20px;
+        background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+        border-radius: 25px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+        position: relative;
+        overflow: hidden;
+      }
 
-/* Header Profile */
-.header-profile {
-    text-align: center;
-    margin-bottom: 50px;
-    padding: 50px 20px;
-    background: linear-gradient(145deg, #1e1e1e, #2a2a2a);
-    border-radius: 25px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.8);
-    position: relative;
-    overflow: hidden;
-}
+      .header-profile::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+          60deg,
+          rgba(0, 212, 255, 0.25),
+          rgba(147, 39, 255, 0.25),
+          rgba(0, 212, 255, 0.25)
+        );
+        animation: rotateBG 10s linear infinite;
+        z-index: 0;
+      }
 
-.header-profile::before {
-    content: "";
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: linear-gradient(60deg, rgba(0,191,255,0.2), rgba(255,110,199,0.2), rgba(0,191,255,0.2));
-    animation: rotateBG 10s linear infinite;
-    z-index: 0;
-}
-@keyframes rotateBG {
-    0% { transform: rotate(0deg);}
-    100% { transform: rotate(360deg);}
-}
+      @keyframes rotateBG {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
 
-.header-profile h1 {
-    position: relative;
-    font-size: 3rem;
-    color: #00BFFF; 
-    text-shadow: 0 0 20px #00BFFF, 0 0 40px #00BFFF, 0 0 60px rgba(0,191,255,0.5);
-    margin-bottom: 15px;
-    animation: glowText 2.5s infinite alternate;
-}
+      .header-profile h1 {
+        position: relative;
+        font-size: 3rem;
+        color: #00d4ff;
+        text-shadow: 0 0 20px #00d4ff, 0 0 40px #7f00ff,
+          0 0 60px rgba(0, 212, 255, 0.5);
+        margin-bottom: 15px;
+        animation: glowText 2.5s infinite alternate;
+      }
 
-.header-profile p {
-    position: relative;
-    font-size: 1.4rem;
-    color: #FF6EC7;
-    text-shadow: 0 0 10px #FF6EC7, 0 0 20px rgba(255,110,199,0.5);
-    margin: 5px 0;
-}
+      .header-profile p {
+        position: relative;
+        font-size: 1.4rem;
+        color: #ff77ff;
+        text-shadow: 0 0 10px #ff77ff, 0 0 20px rgba(147, 39, 255, 0.5);
+        margin: 5px 0;
+      }
 
-@keyframes glowText {
-    0% { text-shadow: 0 0 10px #00BFFF, 0 0 20px #00BFFF; }
-    100% { text-shadow: 0 0 20px #00BFFF, 0 0 40px #00BFFF, 0 0 60px rgba(0,191,255,0.5); }
-}
+      @keyframes glowText {
+        0% {
+          text-shadow: 0 0 10px #00d4ff, 0 0 20px #7f00ff;
+        }
+        100% {
+          text-shadow: 0 0 20px #00d4ff, 0 0 40px #7f00ff,
+            0 0 60px rgba(0, 212, 255, 0.5);
+        }
+      }
 
-/* Social Links */
-.social-links {
-    position: relative; 
-    margin-top: 25px;
-}
-.social-links a {
-    text-decoration: none; 
-    margin: 0 15px; 
-    font-weight: bold; 
-    font-size: 1.2rem;
-    padding: 10px 20px;
-    border-radius: 12px;
-    transition: all 0.4s ease;
-}
-.social-links a.linkedin { color:#00BFFF; border: 2px solid #00BFFF;}
-.social-links a.github { color:#FF6EC7; border: 2px solid #FF6EC7;}
-.social-links a.email { color:#FFD700; border: 2px solid #FFD700;}
+      /* Social Links */
+      .social-links {
+        position: relative;
+        margin-top: 25px;
+      }
 
-.social-links a:hover {
-    transform: scale(1.3);
-    box-shadow: 0 0 20px #00BFFF, 0 0 35px #FF6EC7, 0 0 50px #FFD700;
-}
+      .social-links a {
+        text-decoration: none;
+        margin: 0 15px;
+        font-weight: bold;
+        font-size: 1.2rem;
+        padding: 10px 20px;
+        border-radius: 12px;
+        transition: all 0.4s ease;
+      }
 
-/* Section Titles */
-h2 {
-    color: #FF6EC7;
-    margin-top: 50px; 
-    margin-bottom: 10px;
-    text-align: center; 
-    font-size: 2rem;
-    text-shadow: 0 0 10px #FF6EC7, 0 0 20px rgba(255,110,199,0.5);
-    animation: glowTitle 3s infinite alternate;
-}
-@keyframes glowTitle {
-    0% { text-shadow: 0 0 5px #FF6EC7; }
-    100% { text-shadow: 0 0 15px #FF6EC7, 0 0 25px rgba(255,110,199,0.5);}
-}
+      .social-links a.linkedin {
+        color: #00d4ff;
+        border: 2px solid #00d4ff;
+        background: rgba(0, 212, 255, 0.1);
+        backdrop-filter: blur(5px);
+      }
 
-/* Project Description */
-.project-desc {
-    max-width: 900px;
-    margin: 10px auto 30px auto;
-    font-size: 1rem;
-    text-align: center;
-    color: #C0C0C0;
-    line-height: 1.5;
-}
+      .social-links a.github {
+        color: #ff77ff;
+        border: 2px solid #ff77ff;
+        background: rgba(255, 119, 255, 0.1);
+        backdrop-filter: blur(5px);
+      }
 
-.slideshow-container {
-    position: relative;
-    width: 100%;
-    max-width: 400px;
-    height: 900px; /* <-- กำหนดความสูงตรงนี้ */
-    margin: 30px auto;
-    background: #1E1E1E;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.8);
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
-    /* aspect-ratio: 2/3; <-- เอาออกหรือคอมเมนต์ */
-}
-/* Fullscreen slideshow (SSRULibrary, Happy Retiree) */
-.fullscreen-slideshow {
-    width: 90%;
-    max-width: 1200px;
-    height: auto;
-    aspect-ratio: 16/9;
-    margin: 30px auto;
-    overflow: hidden;
-    background: #1E1E1E;
-    border-radius: 20px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.9);
-}
+      .social-links a.email {
+        color: #ffd24d;
+        border: 2px solid #ffd24d;
+        background: rgba(255, 210, 77, 0.1);
+        backdrop-filter: blur(5px);
+      }
 
-.fullscreen-slideshow .img-container img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 20px;
-}
+      .social-links a:hover {
+        transform: scale(1.3);
+        box-shadow: 0 0 20px #00d4ff, 0 0 35px #ff77ff, 0 0 50px #ffd24d;
+      }
 
-.slideshow-container:hover { 
-    transform: scale(1.05); 
-    box-shadow: 0 20px 60px rgba(0,0,0,0.9);
-}
+      /* Section Titles */
+      h2 {
+        color: #ff6ec7;
+        margin-top: 50px;
+        margin-bottom: 10px;
+        text-align: center;
+        font-size: 2rem;
+        text-shadow: 0 0 10px #ff6ec7, 0 0 20px rgba(255, 110, 199, 0.5);
+        animation: glowTitle 3s infinite alternate;
+      }
+      @keyframes glowTitle {
+        0% {
+          text-shadow: 0 0 5px #ff6ec7;
+        }
+        100% {
+          text-shadow: 0 0 15px #ff6ec7, 0 0 25px rgba(255, 110, 199, 0.5);
+        }
+      }
 
-.img-container {
-    width: 100%;
-    height: 100%;
-    display: flex;           /* ทำให้จัดเรียงแบบ Flex */
-    justify-content: center; /* จัดกลางแนวนอน */
-    align-items: center;     /* จัดกลางแนวตั้ง */
-    overflow: hidden;        /* ตัดส่วนเกินของรูป */
-}
+      /* Project Description */
+      .project-desc {
+        max-width: 900px;
+        margin: 10px auto 30px auto;
+        font-size: 1.5rem;
+        text-align: center;
+        color: #c0c0c0;
+        line-height: 1.5;
+      }
 
-.img-container img { 
-    width: 100%; 
-    height: 100%; 
-    object-fit: cover; 
-    border-radius: 20px;
-    transition: transform 0.5s ease;
-}
+      .slideshow-container {
+        position: relative;
+        width: 100%;
+        max-width: 400px;
+        height: 900px; /* <-- กำหนดความสูงตรงนี้ */
+        margin: 30px auto;
+        background: #1e1e1e;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+        /* aspect-ratio: 2/3; <-- เอาออกหรือคอมเมนต์ */
+      }
+      /* Fullscreen slideshow (SSRULibrary, Happy Retiree) */
+      .fullscreen-slideshow {
+        width: 90%;
+        max-width: 1200px;
+        height: auto;
+        aspect-ratio: 16/9;
+        margin: 30px auto;
+        overflow: hidden;
+        background: #1e1e1e;
+        border-radius: 20px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+      }
 
-.img-container img:hover { transform: scale(1.1); }
+      .fullscreen-slideshow .img-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 20px;
+      }
 
-/* Prev/Next Buttons */
-.prev, .next {
-    cursor: pointer;
-    position: absolute;
-    top: 50%;
-    width: auto;
-    padding: 14px;
-    margin-top: -25px;
-    color: #fff;
-    font-weight: bold;
-    font-size: 28px;
-    border-radius: 50%;
-    background-color: rgba(0,0,0,0.6);
-    transition: all 0.3s ease;
-    box-shadow: 0 0 10px rgba(0,0,0,0.5);
-}
-.prev:hover, .next:hover {
-    background-color: #00BFFF;
-    transform: scale(1.3);
-}
-.prev { left: 15px; }
-.next { right: 15px; }
+      .slideshow-container:hover {
+        transform: scale(1.05);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+      }
 
-/* SSRU Library Web Fullscreen */
-#ssru-slideshow {
-    width: 90%;
-    max-width: 1200px;
-    height: auto;
-    aspect-ratio: 16/9;
-    margin: 30px auto;
-    overflow: hidden;
-    background: #1E1E1E;
-    border-radius: 20px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.9);
-}
+      .img-container {
+        width: 100%;
+        height: 100%;
+        display: flex; /* ทำให้จัดเรียงแบบ Flex */
+        justify-content: center; /* จัดกลางแนวนอน */
+        align-items: center; /* จัดกลางแนวตั้ง */
+        overflow: hidden; /* ตัดส่วนเกินของรูป */
+      }
 
-/* Highlight title */
-.highlight-title {
-    position: relative;
-    display: inline-block;
-    padding: 12px 35px;
-    color: #fff;
-    font-size: 2rem;
-    font-weight: bold;
-    border: 3px solid transparent;
-    border-radius: 15px;
-    background: linear-gradient(#1a1a1a, #1a1a1a) padding-box,
-                linear-gradient(90deg, #00BFFF, #FF6EC7, #FFD700) border-box;
-    text-shadow: 0 0 10px #00BFFF, 0 0 20px rgba(255,110,199,0.7);
-    box-shadow: 0 0 25px rgba(0,191,255,0.4), 0 0 45px rgba(255,110,199,0.3);
-    animation: borderGlow 3s linear infinite;
-}
+      .img-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 20px;
+        transition: transform 0.5s ease;
+      }
 
-@keyframes borderGlow {
-    0% { box-shadow: 0 0 20px #00BFFF, 0 0 40px rgba(255,110,199,0.5); }
-    50% { box-shadow: 0 0 35px #FF6EC7, 0 0 55px rgba(255,215,0,0.6); }
-    100% { box-shadow: 0 0 20px #FFD700, 0 0 40px rgba(0,191,255,0.5); }
-}
+      .img-container img:hover {
+        transform: scale(1.1);
+      }
 
-/* Responsive */
-@media screen and (max-width: 992px) { 
-    #ssru-slideshow { aspect-ratio: 16/9; } 
-}
-@media screen and (max-width: 768px) { 
-    h1 { font-size: 2.5rem; } 
-    h2 { font-size: 1.8rem; } 
-    .prev, .next { font-size: 24px; padding: 12px; } 
-    .slideshow-container { max-width: 90%; aspect-ratio: 3/4; }
-}
-@media screen and (max-width: 480px) { 
-    h1 { font-size: 2rem; } 
-    h2 { font-size: 1.4rem; } 
-    .prev, .next { font-size: 18px; padding: 8px; } 
-    .slideshow-container { max-width: 95%; aspect-ratio: 3/4; }
-    #ssru-slideshow { aspect-ratio: 4/3; height: auto; }
-}
+      /* Prev/Next Buttons */
+      .prev,
+      .next {
+        cursor: pointer;
+        position: absolute;
+        top: 50%;
+        width: auto;
+        padding: 14px;
+        margin-top: -25px;
+        color: #fff;
+        font-weight: bold;
+        font-size: 28px;
+        border-radius: 50%;
+        background-color: rgba(0, 0, 0, 0.6);
+        transition: all 0.3s ease;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+      }
+      .prev:hover,
+      .next:hover {
+        background-color: #00bfff;
+        transform: scale(1.3);
+      }
+      .prev {
+        left: 15px;
+      }
+      .next {
+        right: 15px;
+      }
 
-</style>
-</head>
-<body>
+      /* SSRU Library Web Fullscreen */
+      #ssru-slideshow {
+        width: 90%;
+        max-width: 1200px;
+        height: auto;
+        aspect-ratio: 16/9;
+        margin: 30px auto;
+        overflow: hidden;
+        background: #1e1e1e;
+        border-radius: 20px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+      }
 
-<!-- Header Profile -->
-<div class="header-profile">
-    <h1>Ruttana Konwai</h1>
-    <p>The Faculty of Science and Technology</p>
-    <p>Computer Science</p>
-    <div class="social-links">
-        <a href="https://www.linkedin.com/in/ruttana-konwai" target="_blank" class="linkedin">LinkedIn</a>
-        <a href="https://github.com/ruttanakonwai" target="_blank" class="github">GitHub</a>
+      /* Highlight title */
+      .highlight-title {
+        position: relative;
+        display: inline-block;
+        padding: 12px 35px;
+        color: #fff;
+        font-size: 2rem;
+        font-weight: bold;
+        border: 3px solid transparent;
+        border-radius: 15px;
+        background: linear-gradient(#1a1a1a, #1a1a1a) padding-box,
+          linear-gradient(90deg, #00bfff, #ff6ec7, #ffd700) border-box;
+        text-shadow: 0 0 10px #00bfff, 0 0 20px rgba(255, 110, 199, 0.7);
+        box-shadow: 0 0 25px rgba(0, 191, 255, 0.4),
+          0 0 45px rgba(255, 110, 199, 0.3);
+        animation: borderGlow 3s linear infinite;
+      }
+
+      @keyframes borderGlow {
+        0% {
+          box-shadow: 0 0 20px #00bfff, 0 0 40px rgba(255, 110, 199, 0.5);
+        }
+        50% {
+          box-shadow: 0 0 35px #ff6ec7, 0 0 55px rgba(255, 215, 0, 0.6);
+        }
+        100% {
+          box-shadow: 0 0 20px #ffd700, 0 0 40px rgba(0, 191, 255, 0.5);
+        }
+      }
+
+      /* Responsive */
+      @media screen and (max-width: 992px) {
+        #ssru-slideshow {
+          aspect-ratio: 16/9;
+        }
+      }
+      @media screen and (max-width: 768px) {
+        h1 {
+          font-size: 2.5rem;
+        }
+        h2 {
+          font-size: 1.8rem;
+        }
+        .prev,
+        .next {
+          font-size: 24px;
+          padding: 12px;
+        }
+        .slideshow-container {
+          max-width: 90%;
+          aspect-ratio: 3/4;
+        }
+      }
+      @media screen and (max-width: 480px) {
+        h1 {
+          font-size: 2rem;
+        }
+        h2 {
+          font-size: 1.4rem;
+        }
+        .prev,
+        .next {
+          font-size: 18px;
+          padding: 8px;
+        }
+        .slideshow-container {
+          max-width: 95%;
+          aspect-ratio: 3/4;
+        }
+        #ssru-slideshow {
+          aspect-ratio: 4/3;
+          height: auto;
+        }
+      }
+      /* กิจกรรมใหม่ แบบ Fullscreen Desktop */
+      #activity-slideshow {
+        width: 90%;
+        max-width: 1200px;
+        height: auto;
+        aspect-ratio: 16/9; /* ขนาดเหมือนเว็บ Happy Retiree */
+        margin: 30px auto;
+        overflow: hidden;
+        background: #1e1e1e;
+        border-radius: 20px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+      }
+
+      #activity-slideshow .img-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 20px;
+      }
+
+      /* กิจกรรมแบบ Fullscreen Desktop สำหรับเว็บ */
+      .agoda-slideshow,
+      .oral-slideshow {
+        width: 90%;
+        max-width: 1200px;
+        height: auto;
+        aspect-ratio: 16/9;
+        margin: 30px auto;
+        overflow: hidden;
+        background: #1e1e1e;
+        border-radius: 20px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+      }
+
+      .agoda-slideshow .img-container img,
+      .oral-slideshow .img-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header Profile -->
+    <div class="header-profile">
+      <h1>Ruttana Konwai</h1>
+      <p>The Faculty of Science and Technology</p>
+      <p>Computer Science</p>
+      <div class="social-links">
+        <a
+          href="https://www.linkedin.com/in/ruttana-konwai"
+          target="_blank"
+          class="linkedin"
+          >LinkedIn</a
+        >
+        <a
+          href="https://github.com/ruttanakonwai"
+          target="_blank"
+          class="github"
+          >GitHub</a
+        >
+      </div>
     </div>
-</div>
 
-<h2 class="highlight-title">My project of UX/UI Design</h2>
+    <h2 class="highlight-title">My UX/UI Design Projects</h2>
 
-<!-- Car Application -->
-<h2>Car Application</h2>
-<div class="slideshow-container" id="car-slideshow">
-    <div class="slide"><div class="img-container"><img src="images/CarApp/1.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/CarApp/2.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/CarApp/3.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/CarApp/4.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/CarApp/5.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/CarApp/6.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/CarApp/7.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/CarApp/8.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/CarApp/9.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/CarApp/10.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/CarApp/11.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/CarApp/12.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/CarApp/13.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/CarApp/14.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/CarApp/15.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/CarApp/16.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/CarApp/17.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/CarApp/18.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/CarApp/19.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/CarApp/20.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/CarApp/21.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/CarApp/22.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/CarApp/23.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/CarApp/24.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/CarApp/25.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/CarApp/26.jpg"></div></div>
-    <a class="prev" onclick="plusSlides(-1, 'car-slideshow')">&#10094;</a>
-    <a class="next" onclick="plusSlides(1, 'car-slideshow')">&#10095;</a>
-</div>
-<div class="project-desc">
-    แอปพลิเคชันสำหรับจัดการข้อมูลรถยนต์และตรวจสอบฟังก์ชันการทำงานของรถ ใช้เทคโนโลยี OBD2 และฐานข้อมูลเรียลไทม์
-</div>
+    <!-- Car Application -->
+    <h2>CarInspect Application</h2>
+    <div class="slideshow-container" id="car-slideshow">
+      <div class="slide">
+        <div class="img-container"><img src="images/CarApp/1.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/CarApp/2.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/CarApp/3.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/CarApp/4.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/CarApp/5.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/CarApp/6.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/CarApp/7.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/CarApp/8.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/CarApp/9.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/CarApp/10.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/CarApp/11.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/CarApp/12.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/CarApp/13.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/CarApp/14.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/CarApp/15.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/CarApp/16.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/CarApp/17.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/CarApp/18.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/CarApp/19.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/CarApp/20.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/CarApp/21.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/CarApp/22.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/CarApp/23.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/CarApp/24.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/CarApp/25.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/CarApp/26.jpg" /></div>
+      </div>
+      <a class="prev" onclick="plusSlides(-1, 'car-slideshow')">&#10094;</a>
+      <a class="next" onclick="plusSlides(1, 'car-slideshow')">&#10095;</a>
+    </div>
+    <div class="project-desc">
+      Application for managing vehicle information and monitoring car functions
+      using OBD2 technology and a real-time database, designed to help users
+      track vehicle performance, detect issues early, and improve maintenance
+      efficiency.
+    </div>
 
-<!-- Udon Thani Travel Application -->
-<h2>Udon Thani Travel Application</h2>
-<div class="slideshow-container" id="uxui-slideshow">
-    <div class="slide"><div class="img-container"><img src="images/JaifuApp/1.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/JaifuApp/2.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/JaifuApp/3.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/JaifuApp/4.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/JaifuApp/5.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/JaifuApp/6.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/JaifuApp/7.jpg"></div></div>
-    <a class="prev" onclick="plusSlides(-1, 'uxui-slideshow')">&#10094;</a>
-    <a class="next" onclick="plusSlides(1, 'uxui-slideshow')">&#10095;</a>
-</div>
-<div class="project-desc">
-    แอปพลิเคชันท่องเที่ยวอุดรธานี ที่ให้ข้อมูลเกี่ยวกับประวัติความเป็นมา สถานที่ท่องเที่ยว ที่พัก และอื่นๆ
-</div>
+    <!-- Udon Thani Travel Application -->
+    <h2>JaiFu Application (Udon Thani Travel)</h2>
+    <div class="slideshow-container" id="uxui-slideshow">
+      <div class="slide">
+        <div class="img-container"><img src="images/JaifuApp/1.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/JaifuApp/2.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/JaifuApp/3.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/JaifuApp/4.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/JaifuApp/5.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/JaifuApp/6.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/JaifuApp/7.jpg" /></div>
+      </div>
+      <a class="prev" onclick="plusSlides(-1, 'uxui-slideshow')">&#10094;</a>
+      <a class="next" onclick="plusSlides(1, 'uxui-slideshow')">&#10095;</a>
+    </div>
+    <div class="project-desc">
+      Udon Thani Travel Application providing information on history, tourist
+      attractions, accommodations, and contact channels, designed to help
+      travelers plan trips efficiently and discover local culture easily.
+    </div>
 
+    <h2 class="highlight-title">
+      My Application Design & Development Projects
+    </h2>
 
-<!-- Flashcards Application -->
-<h2>Flashcards Application</h2>
-<div class="slideshow-container" id="graphic-slideshow">
-    <div class="slide"><div class="img-container"><img src="images/LearnixApp/1.png"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/LearnixApp/2.png"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/LearnixApp/3.png"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/LearnixApp/4.png"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/LearnixApp/5.png"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/LearnixApp/6.png"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/LearnixApp/7.png"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/LearnixApp/8.png"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/LearnixApp/9.png"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/LearnixApp/10.png"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/LearnixApp/11.png"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/LearnixApp/12.png"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/LearnixApp/13.png"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/LearnixApp/14.png"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/LearnixApp/15.png"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/LearnixApp/16.png"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/LearnixApp/17.png"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/LearnixApp/18.png"></div></div>
-    <a class="prev" onclick="plusSlides(-1, 'graphic-slideshow')">&#10094;</a>
-    <a class="next" onclick="plusSlides(1, 'graphic-slideshow')">&#10095;</a>
-</div>
-<div class="project-desc">
-    Flashcards สำหรับช่วยจำคำศัพท์และเนื้อหาการเรียนรู้ที่ผู้ใช้ต้องการเรียนรู้และจดจำคำนั้นๆ
-</div>
+    <!-- Flashcards Application -->
+    <h2>Learnix Application</h2>
+    <div class="slideshow-container" id="graphic-slideshow">
+      <div class="slide">
+        <div class="img-container"><img src="images/LearnixApp/1.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/LearnixApp/2.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/LearnixApp/3.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/LearnixApp/4.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/LearnixApp/5.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/LearnixApp/6.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/LearnixApp/7.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/LearnixApp/8.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/LearnixApp/9.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/LearnixApp/10.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/LearnixApp/11.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/LearnixApp/12.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/LearnixApp/13.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/LearnixApp/14.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/LearnixApp/15.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/LearnixApp/16.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/LearnixApp/17.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/LearnixApp/18.png" /></div>
+      </div>
+      <a class="prev" onclick="plusSlides(-1, 'graphic-slideshow')">&#10094;</a>
+      <a class="next" onclick="plusSlides(1, 'graphic-slideshow')">&#10095;</a>
+    </div>
+    <div class="project-desc">
+      Flashcards Flashcards application designed to help users efficiently
+      memorize vocabulary and key learning content.
+    </div>
 
-<!-- Rosthai -->
-<h2>Rosthai Application</h2>
-<div class="slideshow-container" id="rosthai-slideshow">
-    <div class="slide"><div class="img-container"><img src="images/Rosthai/1.png"></div></div>
-</div>
-<div class="project-desc">
-    แอปเกี่ยวกับอาหารของ 4 ภาคในประเทศไทย รวมถึงรายละเอียดต่างๆเกี่ยวกับอาหารประจำภาคนั้นๆด้วย
-</div>
+    <!-- Rosthai -->
+    <h2>Rosthai Application</h2>
+    <div class="slideshow-container" id="rosthai-slideshow">
+      <div class="slide">
+        <div class="img-container"><img src="images/Rosthai/1.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/Rosthai/2.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/Rosthai/3.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/Rosthai/4.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/Rosthai/5.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/Rosthai/6.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/Rosthai/7.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/Rosthai/8.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/Rosthai/9.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/Rosthai/10.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/Rosthai/11.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/Rosthai/12.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/Rosthai/13.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/Rosthai/14.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/Rosthai/15.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/Rosthai/16.png" /></div>
+      </div>
+      <a class="prev" onclick="plusSlides(-1, 'rosthai-slideshow')">&#10094;</a>
+      <a class="next" onclick="plusSlides(1, 'rosthai-slideshow')">&#10095;</a>
+    </div>
+    <div class="project-desc">
+      Rosthai application showcasing traditional dishes from Thailand's four
+      regions. It provides detailed information about each regional cuisine,
+      helping users learn about Thai food culture and discover new dishes. Key
+      features include browsing regional foods, viewing ingredients and recipes,
+      and saving favorite dishes.
+    </div>
 
+    <h2 class="highlight-title">My Website Design & Development Projects</h2>
 
-<!-- SSRU Library Web -->
-<h2>SSRU Library Website</h2>
-<div class="slideshow-container" id="ssru-slideshow">
-    <div class="slide"><div class="img-container"><img src="images/SSRU-LibraryWeb/1.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/SSRU-LibraryWeb/2.jpg"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/SSRU-LibraryWeb/3.jpg"></div></div>
-    <a class="prev" onclick="plusSlides(-1, 'ssru-slideshow')">&#10094;</a>
-    <a class="next" onclick="plusSlides(1, 'ssru-slideshow')">&#10095;</a>
-</div>
-<div class="project-desc">
-    เว็บไซต์ห้องสมุด SSRU สามารถค้นหาและยืมหนังสือ รวมถึงเข้าถึงบริกาการเข้าใจห้องสมุดได้สะดวก
-</div>
+    <!-- SSRU Library Web -->
+    <h2>SSRU Library Website</h2>
+    <div class="slideshow-container" id="ssru-slideshow">
+      <div class="slide">
+        <div class="img-container">
+          <img src="images/SSRU-LibraryWeb/1.jpg" />
+        </div>
+      </div>
+      <div class="slide">
+        <div class="img-container">
+          <img src="images/SSRU-LibraryWeb/2.jpg" />
+        </div>
+      </div>
+      <div class="slide">
+        <div class="img-container">
+          <img src="images/SSRU-LibraryWeb/3.jpg" />
+        </div>
+      </div>
+      <div class="slide">
+        <div class="img-container">
+          <img src="images/SSRU-LibraryWeb/4.png" />
+        </div>
+      </div>
+      <div class="slide">
+        <div class="img-container">
+          <img src="images/SSRU-LibraryWeb/5.png" />
+        </div>
+      </div>
+      <a class="prev" onclick="plusSlides(-1, 'ssru-slideshow')">&#10094;</a>
+      <a class="next" onclick="plusSlides(1, 'ssru-slideshow')">&#10095;</a>
+    </div>
+    <div class="project-desc">
+      SSRU Library Website provides convenient access to library services,
+      including information on reading areas, borrowing and returning books,
+      using self-service kiosks, and directions to the library. It helps
+      students and visitors efficiently navigate library resources and manage
+      their borrowing activities.
+    </div>
 
-<!-- Happy Retiree -->
-<h2>Happy Retiree Website</h2>
-<div class="slideshow-container fullscreen-slideshow" id="happy-slideshow">
-    <div class="slide"><div class="img-container"><img src="images/Happy/1.png"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/Happy/2.png"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/Happy/3.png"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/Happy/4.png"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/Happy/5.png"></div></div>
-    <div class="slide"><div class="img-container"><img src="images/Happy/6.png"></div></div>
-    <a class="prev" onclick="plusSlides(-1, 'happy-slideshow')">&#10094;</a>
-    <a class="next" onclick="plusSlides(1, 'happy-slideshow')">&#10095;</a>
-</div>
-<div class="project-desc">
-    เว็บไซต์ดูแลสุขภาพสำหรับผู้สูงอายุ
-</div>
+    <!-- Happy Retiree -->
+    <h2>Happy Retiree Website</h2>
+    <div class="slideshow-container fullscreen-slideshow" id="happy-slideshow">
+      <div class="slide">
+        <div class="img-container"><img src="images/Happy/1.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/Happy/2.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/Happy/3.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/Happy/4.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/Happy/5.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/Happy/6.png" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/Happy/7.png" /></div>
+      </div>
+      <a class="prev" onclick="plusSlides(-1, 'happy-slideshow')">&#10094;</a>
+      <a class="next" onclick="plusSlides(1, 'happy-slideshow')">&#10095;</a>
+    </div>
+    <div class="project-desc">
+      Happy Retiree Website is a health management platform for the elderly,
+      offering features such as health assessments, personalized activity plans,
+      exercise guidance, and nutrition recommendations. It helps seniors
+      maintain a healthy lifestyle, monitor their well-being, and engage in
+      suitable daily activities. สรุป:
+    </div>
 
+    <h2 class="highlight-title">My Academic Activities</h2>
+    <!-- Agoda Activity -->
+    <h2>"Agoda Camps"</h2>
+    <div class="slideshow-container agoda-slideshow" id="agoda-slideshow">
+      <div class="slide">
+        <div class="img-container"><img src="images/Agoda/1.jpg" /></div>
+      </div>
+    </div>
+    <div class="project-desc">
+      Participated in an Agoda Camps training program on Artificial Intelligence
+      in 2024, gaining practical knowledge and insights into AI applications and
+      technologies.
+    </div>
 
-<script>
-const slideshows = {};
+    <!-- Oral Activity -->
+    <h2>
+      “The 17th National Academic Conference, Nakhon Pathom Rajabhat University”
+    </h2>
+    <div class="slideshow-container oral-slideshow" id="oral-slideshow">
+      <div class="slide">
+        <div class="img-container"><img src="images/Oral/1.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/Oral/2.jpg" /></div>
+      </div>
+      <div class="slide">
+        <div class="img-container"><img src="images/Oral/3.jpg" /></div>
+      </div>
+      <a class="prev" onclick="plusSlides(-1, 'oral-slideshow')">&#10094;</a>
+      <a class="next" onclick="plusSlides(1, 'oral-slideshow')">&#10095;</a>
+    </div>
+    <div class="project-desc">
+      Presented a research paper at the 17th National Academic Conference,
+      Nakhon Pathom Rajabhat University in 2025, on “Rice Yield Forecasting
+      Using Machine Learning Techniques.” The study applied two different
+      machine learning models to predict future annual rice yields and compared
+      their performance, evaluating which model provided more accurate
+      predictions.
+    </div>
+    <script>
+      const slideshows = {};
 
-function initSlideshow(id){
-    const container=document.getElementById(id);
-    const slides=container.getElementsByClassName('slide');
-    slideshows[id]={slides:slides,index:0};
-    showSlide(id,0);
-    setInterval(()=>{nextSlide(id);},4000);
-}
+      function initSlideshow(id) {
+        const container = document.getElementById(id);
+        const slides = container.getElementsByClassName("slide");
+        slideshows[id] = { slides: slides, index: 0 };
+        showSlide(id, 0);
+        setInterval(() => {
+          nextSlide(id);
+        }, 4000);
+      }
 
-function showSlide(id,n){
-    const slideshow=slideshows[id];
-    const slides=slideshow.slides;
-    for(let i=0;i<slides.length;i++){slides[i].style.display='none';}
-    slideshow.index=n;
-    slides[n].style.display='block';
-}
+      function showSlide(id, n) {
+        const slideshow = slideshows[id];
+        const slides = slideshow.slides;
+        for (let i = 0; i < slides.length; i++) {
+          slides[i].style.display = "none";
+        }
+        slideshow.index = n;
+        slides[n].style.display = "block";
+      }
 
-function nextSlide(id){
-    const slideshow=slideshows[id];
-    const n=(slideshow.index+1)%slideshow.slides.length;
-    showSlide(id,n);
-}
+      function nextSlide(id) {
+        const slideshow = slideshows[id];
+        const n = (slideshow.index + 1) % slideshow.slides.length;
+        showSlide(id, n);
+      }
 
-function plusSlides(n,id){
-    const slideshow=slideshows[id];
-    let newIndex=slideshow.index+n;
-    if(newIndex<0)newIndex=slideshow.slides.length-1;
-    if(newIndex>=slideshow.slides.length)newIndex=0;
-    showSlide(id,newIndex);
-}
+      function plusSlides(n, id) {
+        const slideshow = slideshows[id];
+        let newIndex = slideshow.index + n;
+        if (newIndex < 0) newIndex = slideshow.slides.length - 1;
+        if (newIndex >= slideshow.slides.length) newIndex = 0;
+        showSlide(id, newIndex);
+      }
 
-
-initSlideshow('car-slideshow');
-initSlideshow('uxui-slideshow');
-initSlideshow('ssru-slideshow');
-initSlideshow('graphic-slideshow');
-initSlideshow('rosthai-slideshow');
-initSlideshow('happy-slideshow');
-</script>
-
-</body>
+      initSlideshow("car-slideshow");
+      initSlideshow("uxui-slideshow");
+      initSlideshow("ssru-slideshow");
+      initSlideshow("graphic-slideshow");
+      initSlideshow("rosthai-slideshow");
+      initSlideshow("happy-slideshow");
+      initSlideshow("agoda-slideshow");
+      initSlideshow("oral-slideshow");
+    </script>
+  </body>
 </html>
